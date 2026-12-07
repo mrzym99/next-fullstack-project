@@ -1,8 +1,10 @@
 // src/app/(site)/page.tsx
-import { posts } from "@/features/posts/data";
+import { getPosts } from "@/features/posts/server/query";
 import PostCard from "@/features/posts/ui/PostCard";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getPosts();
+
   return (
     <div className="flex flex-col gap-10">
       <section className="flex flex-col gap-3">

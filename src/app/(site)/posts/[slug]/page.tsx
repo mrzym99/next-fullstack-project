@@ -1,15 +1,13 @@
 // src/app/(site)/posts/[slug]/page.tsx
 import { notFound } from "next/navigation";
 
-import { posts } from "@/features/posts/data";
+import { getPostBySlug } from "@/features/posts/server/query";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
+type Props = { params: Promise<{ slug: string }> };
 
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
-  const post = posts.find((item) => item.slug === slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
 
   return (
