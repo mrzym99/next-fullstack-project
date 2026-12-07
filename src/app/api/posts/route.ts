@@ -1,8 +1,7 @@
 // src/app/api/posts/route.ts
-import { NextResponse } from "next/server";
-
+import { handle } from "@/server/api";
 import { getPosts } from "@/features/posts/server/query";
 
 export async function GET() {
-  return NextResponse.json({ data: await getPosts() });
+  return handle(async () => getPosts());
 }
