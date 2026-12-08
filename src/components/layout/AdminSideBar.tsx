@@ -21,7 +21,7 @@ import {
   SidebarMenuSubButton,
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
-import { signOut } from "next-auth/react";
+import { signOutAction } from "@/features/auth/server/actions";
 
 export type ShellUser = { name: string | null; email: string | null; image: string | null };
 
@@ -144,7 +144,7 @@ export default function AdminSidebar({ user }: { user: ShellUser }) {
                 size="icon"
                 title="退出"
                 className="group-data-[collapsible=icon]:hidden"
-                onClick={() => signOut({ redirectTo: "/" })}
+                onClick={signOutAction}
               >
                 <LogOut />
               </Button>

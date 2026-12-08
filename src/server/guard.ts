@@ -2,7 +2,7 @@
 import { cache } from "react";
 
 import { auth } from "@/server/auth";
-import { Errors } from "./error";
+import { Errors } from "./errors";
 
 // cache()：同一次请求里多处调用只跑一次 auth()
 export const getSessionUser = cache(async () => {
@@ -10,7 +10,6 @@ export const getSessionUser = cache(async () => {
   return session?.user ?? null;
 });
 
-// src/server/guard.ts（只改两处 throw）
 export async function requireUser() {
   const user = await getSessionUser();
   if (!user) throw Errors.unauthorized();

@@ -1,6 +1,6 @@
 // src/server/api.ts
 import { NextResponse } from "next/server";
-import { ApiError } from "./error";
+import { ApiError } from "./errors";
 
 
 export async function handle<T>(fn: () => Promise<T>): Promise<NextResponse> {

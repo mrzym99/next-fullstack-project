@@ -3,7 +3,7 @@
 
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 
-import AdminSidebar, { type ShellUser } from "./AdminSideBar";
+import AdminSidebar, { type ShellUser } from "./AdminSidebar";
 import ThemeToggle from "./ThemeToggle";
 
 export default function AdminShell({ children, user }: { children: React.ReactNode; user: ShellUser }) {

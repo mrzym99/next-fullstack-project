@@ -5,7 +5,7 @@ import { handle } from "@/server/api";
 import { commentSchema } from "@/features/comments/schema";
 import { prisma } from "@/server/db";
 import { getSessionUser } from "@/server/guard";
-import { Errors } from "@/server/error";
+import { Errors } from "@/server/errors";
 
 export async function POST(request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
